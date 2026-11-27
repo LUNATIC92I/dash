@@ -1,0 +1,7 @@
+.env
+server/.env
+server/cache/*.json
+server/cache/*.tmp
+node_modules/
+test-results/
+screenshots/tmp/

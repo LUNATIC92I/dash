@@ -1,0 +1,14 @@
+{
+  "name": "soc-command-center",
+  "version": "1.0.0",
+  "description": "Futuristic SOC Command Center — real Threat Intelligence connectors via a secure zero-dependency Node.js proxy, live threat map, demo simulation mode.",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node server/server.js",
+    "test": "node --test tests/connectors.test.js tests/server.test.js tests/e2e.test.js",
+    "test:unit": "node --test tests/connectors.test.js tests/server.test.js",
+    "test:e2e": "node --test tests/e2e.test.js"
+  }
+}

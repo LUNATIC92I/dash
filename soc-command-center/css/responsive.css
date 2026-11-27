@@ -1,0 +1,75 @@
+/* ==========================================================================
+   Responsive — SOC video walls (4K) → 1080p → laptops → tablets
+   Base sizes scale with the viewport (html font-size clamp in style.css).
+   ========================================================================== */
+
+/* 4K / video wall: more room for the map and taller charts */
+@media (min-width: 3000px) {
+  :root { --main-h: clamp(900px, 64vh, 1600px); --term-h: 320px; --left-w: minmax(520px, 20vw); --right-w: minmax(560px, 22vw); }
+  .cbox { height: 22vh; }
+  .metric-value { font-size: 2rem; }
+}
+
+/* ≤ 1700px: tighten header */
+@media (max-width: 1700px) {
+  .hdr { grid-template-columns: auto auto 1fr auto; }
+  .world-clocks { grid-column: 1 / -1; order: 5; justify-content: flex-start; }
+  .metrics { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+
+/* Laptops (≤ 1440px) */
+@media (max-width: 1440px) {
+  :root { --left-w: minmax(280px, 25vw); --right-w: minmax(300px, 27vw); --main-h: clamp(560px, 70vh, 900px); }
+  .hdr { grid-template-columns: auto 1fr auto; }
+  .status-pills { grid-column: 2; justify-self: start; }
+  .clock-main { grid-column: 3; border-right: 0; }
+  .toolbar { grid-column: 1 / -1; justify-content: flex-start; order: 6; }
+  .chart-card { grid-column: span 6; }
+  .chart-card.wide, .chart-card:nth-child(6), .chart-card:nth-child(7) { grid-column: span 6; }
+  .map-counters { gap: 0.6rem; }
+}
+
+/* Tablets landscape / small laptops (≤ 1180px): map full width, side panels below */
+@media (max-width: 1180px) {
+  :root { --main-h: auto; --term-h: 170px; }
+  .grid, body.collapse-left .grid, body.collapse-right .grid, body.collapse-left.collapse-right .grid { grid-template-columns: 1fr 1fr; grid-template-rows: 62vh 60vh; height: auto; }
+  .p-map { grid-column: 1 / -1; grid-row: 1; }
+  .p-feed { grid-row: 2; } .p-intel { grid-row: 2; }
+  body.collapse-left .p-feed, body.collapse-right .p-intel { grid-row: 2; }
+  body.collapse-left .p-feed .rail, body.collapse-right .p-intel .rail { writing-mode: horizontal-tb; }
+  .metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .map-hud.tl { display: none; }
+  .map-hud.bl { max-width: 92%; }
+}
+
+/* Tablets portrait (≤ 820px) */
+@media (max-width: 820px) {
+  html { font-size: 13px; }
+  body { padding: 6px 6px calc(var(--term-h) + 6px); }
+  .hdr { grid-template-columns: 1fr; gap: 0.5rem; }
+  .status-pills, .clock-main, .toolbar, .world-clocks { grid-column: 1; }
+  .clock-main { border: 0; padding: 0; }
+  .grid, body.collapse-left .grid, body.collapse-right .grid, body.collapse-left.collapse-right .grid { grid-template-columns: 1fr; grid-template-rows: 58vh auto auto; }
+  .p-feed, .p-intel { grid-row: auto; height: 70vh; }
+  body.collapse-left .p-feed, body.collapse-right .p-intel { height: 3rem; }
+  .metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .chart-card, .chart-card.wide, .chart-card:nth-child(6), .chart-card:nth-child(7) { grid-column: 1 / -1; }
+  .map-counters { margin-left: 0; }
+  .sim-buttons { grid-template-columns: repeat(2, 1fr); }
+  .detail { bottom: calc(var(--term-h) + 6px); }
+  .term-head small { display: none; }
+}
+
+@media (max-width: 520px) {
+  .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .world-clocks { justify-content: flex-start; }
+  .wclock { min-width: 6.4rem; }
+}
+
+/* Very short screens: keep the terminal small */
+@media (max-height: 760px) { :root { --term-h: 140px; } }
+
+@media print {
+  .terminal, .toasts, .scanlines, .bg-grid, .bg-glow, #boot { display: none !important; }
+  body { padding: 0; background: #fff; color: #000; }
+}

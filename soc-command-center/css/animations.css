@@ -1,0 +1,53 @@
+/* ==========================================================================
+   Animations — all paused by body.anim-paused, removed by prefers-reduced-motion
+   ========================================================================== */
+@keyframes pulse-dot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.8); } }
+@keyframes glow-breathe { 0%, 100% { box-shadow: 0 0 0 rgba(255, 46, 76, 0); } 50% { box-shadow: 0 0 26px rgba(255, 46, 76, 0.55), inset 0 0 18px rgba(255, 46, 76, 0.18); } }
+@keyframes row-in { from { opacity: 0; transform: translateX(-10px); background: rgba(0, 229, 255, 0.18); } to { opacity: 1; transform: none; } }
+@keyframes row-crit { 0% { background: rgba(255, 46, 76, 0.35); } 100% { background: rgba(255, 46, 76, 0.05); } }
+@keyframes delta-flash { 0% { opacity: 1; transform: translateY(0); } 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(-4px); } }
+@keyframes toast-in { from { opacity: 0; transform: translateY(-10px) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes boot-scan { from { transform: translateX(-120%); } to { transform: translateX(300%); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes grid-drift { from { background-position: 0 0, 0 0, 0 0, 0 0; } to { background-position: 120px 120px, 120px 120px, 24px 24px, 24px 24px; } }
+@keyframes sweep { 0% { transform: translateY(-100%); } 100% { transform: translateY(100vh); } }
+@keyframes holo-shift { 0%, 100% { text-shadow: 0 0 18px rgba(0, 229, 255, 0.65), 1px 0 rgba(255, 46, 76, 0.25); } 50% { text-shadow: 0 0 26px rgba(0, 229, 255, 0.9), -1px 0 rgba(0, 229, 255, 0.35); } }
+@keyframes panel-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes demo-stripe { from { background-position: 0 0; } to { background-position: 40px 0; } }
+
+.dot-live, .pill.live[data-state='live'] i { animation: pulse-dot 1.6s ease-in-out infinite; }
+.pill[data-state='offline'] i { animation: pulse-dot 0.9s ease-in-out infinite; }
+.bg-grid { animation: grid-drift 40s linear infinite; }
+.brand-title { animation: holo-shift 5s ease-in-out infinite; }
+.boot-bar i { animation: boot-scan 1.1s ease-in-out infinite; }
+#boot-log li { animation: panel-in 0.3s ease both; }
+.spinner { animation: spin 0.8s linear infinite; }
+.toast { animation: toast-in 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.toast.out { opacity: 0; transform: translateY(-6px); transition: all 0.35s; }
+.ev.fresh { animation: row-in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.ev.fresh.sev-critical { animation: row-in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both, row-crit 2.5s ease-out both; }
+.metric-delta.flash { animation: delta-flash 3s ease-out both; }
+.metric.alarm { animation: glow-breathe 1.8s ease-in-out infinite; border-color: var(--red); }
+.panel, .metrics, .charts-wrap, .hdr { animation: panel-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.p-map { animation-delay: 0.08s; } .p-intel { animation-delay: 0.16s; } .charts-wrap { animation-delay: 0.24s; }
+.map-wrap::before { /* scanning sweep line */
+  content: ''; position: absolute; left: 0; right: 0; height: 30%; z-index: 455; pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgba(0, 229, 255, 0.05) 85%, rgba(0, 229, 255, 0.18) 100%);
+  animation: sweep 7s linear infinite;
+}
+body.demo-on .hdr::after { /* permanent DEMO stripe under the header */
+  content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; border-radius: 0 0 var(--radius) var(--radius);
+  background: repeating-linear-gradient(-45deg, var(--sim) 0 10px, #1a0d00 10px 20px); animation: demo-stripe 1.2s linear infinite;
+}
+.demo-badge { animation: glow-sim 2.4s ease-in-out infinite; }
+@keyframes glow-sim { 0%, 100% { box-shadow: 0 0 0 rgba(255, 159, 28, 0); } 50% { box-shadow: 0 0 16px rgba(255, 159, 28, 0.55); } }
+
+/* user pause */
+body.anim-paused *, body.anim-paused *::before, body.anim-paused *::after { animation-play-state: paused !important; }
+
+/* accessibility: reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+  .map-wrap::before, .bg-grid { animation: none !important; }
+  .metric.alarm { box-shadow: 0 0 0 2px var(--red); }
+}
